@@ -49,27 +49,29 @@ public struct DismissButton: View {
 
 #if DEBUG
 #Preview {
+    if #available(iOS 17, *) {
 #if os(macOS) // cannot preview sheets in macOS
-    NavigationStack {
-        Text(verbatim: "Hello World")
-            .toolbar {
-                DismissButton()
-            }
-    }
+        NavigationStack {
+            Text(verbatim: "Hello World")
+                .toolbar {
+                    DismissButton()
+                }
+        }
         .frame(width: 500, height: 350)
 #else
-    Text(verbatim: "")
-        .sheet(isPresented: .constant(true)) {
-            NavigationStack {
-                Text(verbatim: "Hello World")
-                    .toolbar {
-                        DismissButton()
-                    }
+        Text(verbatim: "")
+            .sheet(isPresented: .constant(true)) {
+                NavigationStack {
+                    Text(verbatim: "Hello World")
+                        .toolbar {
+                            DismissButton()
+                        }
+                }
+                .frame(width: 200, height: 200)
+                .presentationDetents([.medium])
+                .presentationCornerRadius(25)
             }
-            .frame(width: 200, height: 200)
-            .presentationDetents([.medium])
-            .presentationCornerRadius(25)
-        }
 #endif
+    }
 }
 #endif

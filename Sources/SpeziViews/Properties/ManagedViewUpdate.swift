@@ -10,6 +10,7 @@ import SwiftUI
 
 
 @Observable
+@available(iOS 17.0, *)
 private final class UIUpdate {
     private var dateTimer: Timer? {
         willSet {
@@ -91,6 +92,7 @@ private final class UIUpdate {
 ///     (e.g., a button becoming enabled once a start date is reached).
 /// ```
 @propertyWrapper
+@available(iOS 17.0, *)
 public struct ManagedViewUpdate {
     private let uiUpdate = UIUpdate()
     
@@ -118,6 +120,7 @@ public struct ManagedViewUpdate {
 }
 
 
+@available(iOS 17.0, *)
 extension ManagedViewUpdate: DynamicProperty {
     public func update() {
         uiUpdate.access() // track access to the state

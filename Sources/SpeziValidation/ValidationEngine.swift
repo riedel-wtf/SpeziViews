@@ -19,6 +19,7 @@ import SwiftUI
 /// The state of the `ValidationEngine` is updated on each invocation of ``runValidation(input:)`` or ``submit(input:debounce:)``.
 @Observable
 @MainActor
+@available(iOS 17.0, *)
 public final class ValidationEngine: Identifiable {
     /// Determines the source of the last validation run.
     private enum Source: Equatable {

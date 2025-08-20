@@ -9,6 +9,7 @@
 import Foundation
 
 
+@available(iOS 17.0, *)
 enum TextContent {
     case string(_ value: String)
     case localized(_ value: LocalizedStringResource)

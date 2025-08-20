@@ -40,6 +40,7 @@ import SwiftUI
 ///     }
 /// }
 /// ```
+@available(iOS 17.0, *)
 public struct NameFieldRow<Description: View, Label: View>: View {
     private let description: Description
     private let label: Label
@@ -106,44 +107,44 @@ public struct NameFieldRow<Description: View, Label: View>: View {
 
 
 #if DEBUG
-#Preview {
-    @Previewable @State var name = PersonNameComponents()
-    return Grid(horizontalSpacing: 15) {
-        NameFieldRow(name: $name, for: \.familyName) {
-            Text(verbatim: "First")
-        } label: {
-            Text(verbatim: "enter first name")
-        }
-
-        Divider()
-            .gridCellUnsizedAxes(.horizontal)
-
-        NameFieldRow(name: $name, for: \.familyName) {
-            Text(verbatim: "Last")
-        } label: {
-            Text(verbatim: "enter last name")
-        }
-    }
-}
-#Preview {
-    @Previewable @State var name = PersonNameComponents()
-    return Form {
-        Grid(horizontalSpacing: 15) {
-            NameFieldRow(name: $name, for: \.givenName) {
-                Text(verbatim: "First")
-            } label: {
-                Text(verbatim: "enter first name")
-            }
-
-            Divider()
-                .gridCellUnsizedAxes(.horizontal)
-
-            NameFieldRow(name: $name, for: \.familyName) {
-                Text(verbatim: "Last")
-            } label: {
-                Text(verbatim: "enter last name")
-            }
-        }
-    }
-}
+//#Preview {
+//    @Previewable @State var name = PersonNameComponents()
+//    return Grid(horizontalSpacing: 15) {
+//        NameFieldRow(name: $name, for: \.familyName) {
+//            Text(verbatim: "First")
+//        } label: {
+//            Text(verbatim: "enter first name")
+//        }
+//
+//        Divider()
+//            .gridCellUnsizedAxes(.horizontal)
+//
+//        NameFieldRow(name: $name, for: \.familyName) {
+//            Text(verbatim: "Last")
+//        } label: {
+//            Text(verbatim: "enter last name")
+//        }
+//    }
+//}
+//#Preview {
+//    @Previewable @State var name = PersonNameComponents()
+//    return Form {
+//        Grid(horizontalSpacing: 15) {
+//            NameFieldRow(name: $name, for: \.givenName) {
+//                Text(verbatim: "First")
+//            } label: {
+//                Text(verbatim: "enter first name")
+//            }
+//
+//            Divider()
+//                .gridCellUnsizedAxes(.horizontal)
+//
+//            NameFieldRow(name: $name, for: \.familyName) {
+//                Text(verbatim: "Last")
+//            } label: {
+//                Text(verbatim: "enter last name")
+//            }
+//        }
+//    }
+//}
 #endif

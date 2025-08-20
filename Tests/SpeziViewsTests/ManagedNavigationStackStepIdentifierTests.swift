@@ -13,6 +13,7 @@ import Testing
 
 struct ManagedNavigationStackIdentifierTests {
     @MainActor
+    @available(iOS 17.0, *)
     func testOnboardingIdentifierModifier() throws {
         let stack = ManagedNavigationStack {
             Text("Hello World")

@@ -12,6 +12,7 @@ import SwiftUI
 import Testing
 
 extension SnapshotTests {
+    @available(iOS 17.0, *)
     struct Options: OptionSet, PickerValue {
         static let allCases: [Options] = [.option1, .option2]
         static let option1 = Options(rawValue: 1 << 0)
@@ -23,6 +24,7 @@ extension SnapshotTests {
         }
     }
 
+    @available(iOS 17.0, *)
     enum Version: PickerValue {
         case versionA
         case versionB
@@ -38,6 +40,7 @@ extension SnapshotTests {
     }
 
     @Test("Option Set Picker")
+    @available(iOS 17.0, *)
     func optionSetPicker() {
         let picker0 = List {
             OptionSetPicker("Clean", selection: .constant(Options.option1))
@@ -53,6 +56,7 @@ extension SnapshotTests {
     }
 
     @Test("Case Iterable Picker")
+    @available(iOS 17.0, *)
     func caseIterablePicker() {
         let picker = List {
             CaseIterablePicker("Clean Code", selection: .constant(Version.versionA))

@@ -14,6 +14,7 @@ import SwiftUI
 /// This text field expects a ``ValidationEngine`` object in the environment. The engine is used
 /// to validate the text field input. A ``ValidationResultsView`` is used to automatically display
 /// recovery suggestions for failed ``ValidationRule`` below the text field.
+@available(iOS 17.0, *)
 public struct VerifiableTextField<FieldLabel: View, FieldFooter: View>: View {
     /// The type of text field.
     public enum TextFieldType {
@@ -92,16 +93,16 @@ public struct VerifiableTextField<FieldLabel: View, FieldFooter: View>: View {
 
 
 #if DEBUG
-#Preview {
-    @Previewable @State var text = ""
-    return Form {
-        VerifiableTextField(text: $text) {
-            Text(verbatim: "Password Text")
-        } footer: {
-            Text(verbatim: "Some Hint")
-                .font(.footnote)
-        }
-            .validate(input: text, rules: .nonEmpty)
-    }
-}
+//#Preview {
+//    @Previewable @State var text = ""
+//    return Form {
+//        VerifiableTextField(text: $text) {
+//            Text(verbatim: "Password Text")
+//        } footer: {
+//            Text(verbatim: "Some Hint")
+//                .font(.footnote)
+//        }
+//            .validate(input: text, rules: .nonEmpty)
+//    }
+//}
 #endif

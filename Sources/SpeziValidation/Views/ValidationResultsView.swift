@@ -11,6 +11,7 @@ import SwiftUI
 /// A view that displays the results of a ``ValidationEngine``.
 ///
 /// For more information on the content this view displays, refer to ``FailedValidationResult``.
+@available(iOS 17.0, *)
 public struct ValidationResultsView: View {
     private let results: [FailedValidationResult]
 
@@ -35,9 +36,11 @@ public struct ValidationResultsView: View {
 
 #if DEBUG
 #Preview {
-    ValidationResultsView(results: [
-        .init(from: .nonEmpty),
-        .init(from: .mediumPassword)
-    ])
+    if #available(iOS 17.0, *) {
+        ValidationResultsView(results: [
+            .init(from: .nonEmpty),
+            .init(from: .mediumPassword)
+        ])
+    }
 }
 #endif

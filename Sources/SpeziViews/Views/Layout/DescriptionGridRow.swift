@@ -13,6 +13,7 @@ import SwiftUI
 ///
 /// The `DescriptionGridRow` provides a layout to attach a leading description label to a content element
 /// in a [`Grid`](https://developer.apple.com/documentation/swiftui/grid)-based layout.
+@available(iOS 17.0, *)
 public struct DescriptionGridRow<Description: View, Content: View>: View {
     private let description: Description
     private let content: Content
@@ -47,46 +48,48 @@ public struct DescriptionGridRow<Description: View, Content: View>: View {
 #if DEBUG
 struct DescriptionGridRow_Previews: PreviewProvider {
     static var previews: some View {
-        VStack {
-            Form {
-                Grid(horizontalSpacing: 8, verticalSpacing: 8) {
-                    DescriptionGridRow {
-                        Text(verbatim: "Description")
-                    } content: {
-                        Text(verbatim: "Content")
-                    }
-                    Divider()
-                    DescriptionGridRow {
-                        Text(verbatim: "Description")
-                    } content: {
-                        Text(verbatim: "Content")
-                    }
-                    DescriptionGridRow {
-                        Text(verbatim: "Description")
-                    } content: {
-                        Text(verbatim: "Content")
+        if #available(iOS 17, *) {
+            VStack {
+                Form {
+                    Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+                        DescriptionGridRow {
+                            Text(verbatim: "Description")
+                        } content: {
+                            Text(verbatim: "Content")
+                        }
+                        Divider()
+                        DescriptionGridRow {
+                            Text(verbatim: "Description")
+                        } content: {
+                            Text(verbatim: "Content")
+                        }
+                        DescriptionGridRow {
+                            Text(verbatim: "Description")
+                        } content: {
+                            Text(verbatim: "Content")
+                        }
                     }
                 }
             }
-        }
-
-        Grid(horizontalSpacing: 8, verticalSpacing: 8) {
-            DescriptionGridRow {
-                Text(verbatim: "Description")
-            } content: {
-                Text(verbatim: "Content")
+            
+            Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+                DescriptionGridRow {
+                    Text(verbatim: "Description")
+                } content: {
+                    Text(verbatim: "Content")
+                }
+                Divider()
+                DescriptionGridRow {
+                    Text(verbatim: "Description")
+                } content: {
+                    Text(verbatim: "Content")
+                }
             }
-            Divider()
-            DescriptionGridRow {
-                Text(verbatim: "Description")
-            } content: {
-                Text(verbatim: "Content")
-            }
-        }
             .padding(32)
-        #if os(iOS)
+#if os(iOS)
             .background(Color(.systemGroupedBackground))
-        #endif
+#endif
+        }
     }
 }
 #endif

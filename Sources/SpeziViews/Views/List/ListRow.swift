@@ -33,6 +33,7 @@ import SwiftUI
 /// }
 /// ```
 ///
+@available(iOS 17.0, *)
 public struct ListRow<Label: View, Content: View>: View { // swiftlint:disable:this file_types_order
     private let labeledContent: LabeledContent<Label, Content>
 
@@ -78,6 +79,7 @@ public struct ListRow<Label: View, Content: View>: View { // swiftlint:disable:t
 }
 
 
+@available(iOS 17.0, *)
 extension ListRow where Label == Text, Content == Text { // swiftlint:disable:this file_types_order
     /// Create a list row with a string value.
     /// - Parameters:
@@ -132,6 +134,7 @@ extension ListRow where Label == Text, Content == Text { // swiftlint:disable:th
 
 
 #if DEBUG
+@available(iOS 17.0, *)
 private struct PreviewList: View {
     @available(*, deprecated, message: "Propagate warnings.")
     var body: some View {
@@ -167,6 +170,8 @@ private struct PreviewList: View {
 }
 
 #Preview {
-    PreviewList()
+    if #available(iOS 17.0, *) {
+        PreviewList()
+    }
 }
 #endif

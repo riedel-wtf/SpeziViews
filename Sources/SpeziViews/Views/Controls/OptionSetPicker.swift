@@ -66,6 +66,7 @@ private struct ViewBasedOnVisibility<Unlabeled: View, Labeled: View>: View {
 ///
 /// ### Styling
 /// - ``OptionSetPickerStyle``
+@available(iOS 17.0, *)
 public struct OptionSetPicker<Label: View, Value: OptionSet & PickerValue>: View
     where Value.AllCases: RandomAccessCollection, Value == Value.Element {
     private let allowEmptySelection: Bool
@@ -285,6 +286,7 @@ public struct OptionSetPicker<Label: View, Value: OptionSet & PickerValue>: View
 
 
 #if DEBUG
+@available(iOS 17.0, *)
 extension PreviewLayout {
     fileprivate struct Options: OptionSet, PickerValue {
         static let option1 = Options(rawValue: 1 << 0)
@@ -304,16 +306,16 @@ extension PreviewLayout {
 }
 
 
-#Preview {
-    @Previewable @State var selection: PreviewLayout.Options = []
-    @Previewable @State var picker: String = ""
-
-    List {
-        OptionSetPicker("Test", selection: $selection)
-        Picker("Test", selection: $picker) { // for style comparison
-            Text("Empty").tag("")
-        }
-        OptionSetPicker("Test", selection: $selection, style: .inline, allowEmptySelection: true)
-    }
-}
+//#Preview {
+//    @Previewable @State var selection: PreviewLayout.Options = []
+//    @Previewable @State var picker: String = ""
+//
+//    List {
+//        OptionSetPicker("Test", selection: $selection)
+//        Picker("Test", selection: $picker) { // for style comparison
+//            Text("Empty").tag("")
+//        }
+//        OptionSetPicker("Test", selection: $selection, style: .inline, allowEmptySelection: true)
+//    }
+//}
 #endif

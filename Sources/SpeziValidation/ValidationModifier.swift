@@ -9,6 +9,7 @@
 import SwiftUI
 
 
+@available(iOS 17.0, *)
 struct ValidationModifier: ViewModifier {
     private let input: String
 
@@ -50,6 +51,7 @@ struct ValidationModifier: ViewModifier {
     }
 }
 
+@available(iOS 17.0, *)
 extension View {
     /// Validate an input against a set of validation rules.
     ///

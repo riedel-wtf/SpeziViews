@@ -13,6 +13,7 @@ import Testing
 
 extension SnapshotTests {
     @Test("Tile Header Layout")
+    @available(iOS 17.0, *)
     func tileHeaderLayout() {
         struct TestView: View {
             private let alignment: HorizontalAlignment
@@ -84,6 +85,7 @@ extension SnapshotTests {
     }
 
     @Test("Completed Tile Header")
+    @available(iOS 17.0, *)
     func completedTileHeader() {
         let view = CompletedTileHeader {
             Text("Some Title")

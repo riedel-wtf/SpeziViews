@@ -10,6 +10,7 @@
 import Foundation
 
 
+@available(iOS 17.0, *)
 extension ValidationRule {
     /// A `ValidationRule` that checks that the supplied content is non-empty (`\S+`).
     ///

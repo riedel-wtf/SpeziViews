@@ -75,6 +75,7 @@ public enum DynamicLayout: Sendable {
 ///
 /// ### Checking the current layout
 /// - ``DynamicLayout``
+@available(iOS 17.0, *)
 public struct DynamicHStack<Content: View>: View {
     private let realignAfter: DynamicTypeSize
     private let horizontalAlignment: VerticalAlignment
@@ -157,10 +158,12 @@ extension DynamicLayout: PreferenceKey {
 #if DEBUG
 #Preview {
     List {
-        DynamicHStack(verticalAlignment: .leading) {
-            Text(verbatim: "Hello World:")
-            Text(verbatim: "How are you doing?")
-                .foregroundColor(.secondary)
+        if #available(iOS 17.0, *) {
+            DynamicHStack(verticalAlignment: .leading) {
+                Text(verbatim: "Hello World:")
+                Text(verbatim: "How are you doing?")
+                    .foregroundColor(.secondary)
+            }
         }
     }
 }

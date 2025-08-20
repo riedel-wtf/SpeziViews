@@ -12,6 +12,8 @@ import SwiftUI
 import Testing
 
 extension SnapshotTests {
+    
+    @available(iOS 17.0, *)
     struct TestView: View {
         enum ButtonType: String {
             case dismiss, info, async
@@ -43,6 +45,7 @@ extension SnapshotTests {
         TestView(type: .info),
         TestView(type: .async)
     ])
+    @available(iOS 17.0, *)
     func allButtons(_ button: TestView) async throws {
 #if os(iOS)
         assertSnapshot(of: button, as: .image(layout: .device(config: .iPhone13Pro)), named: "button-" + button.type.rawValue)

@@ -43,6 +43,7 @@ import SwiftUI
 ///
 /// ### Supporting Types
 /// - ``PickerValue``
+@available(iOS 17, *)
 public struct CaseIterablePicker<Value: PickerValue, Label: View>: View where Value.AllCases: RandomAccessCollection {
     // swiftlint:disable:previous file_types_order
     private let label: Label
@@ -125,6 +126,7 @@ public struct CaseIterablePicker<Value: PickerValue, Label: View>: View where Va
 }
 
 
+@available(iOS 17, *)
 extension CaseIterablePicker where Value: AnyOptional { // swiftlint:disable:this file_types_order
     /// Create a new case-iterable picker.
     /// - Parameters:
@@ -152,6 +154,7 @@ extension CaseIterablePicker where Value: AnyOptional { // swiftlint:disable:thi
 
 
 #if DEBUG
+@available(iOS 17.0, *)
 private enum Version: PickerValue {
     case versionA
     case versionB
@@ -166,10 +169,10 @@ private enum Version: PickerValue {
     }
 }
 
-#Preview {
-    @Previewable @State var version: Version? = .versionA
-    List {
-        CaseIterablePicker("Version", selection: $version)
-    }
-}
+//#Preview {
+//    @Previewable @State var version: Version? = .versionA
+//    List {
+//        CaseIterablePicker("Version", selection: $version)
+//    }
+//}
 #endif

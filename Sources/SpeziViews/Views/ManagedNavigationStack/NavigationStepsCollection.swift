@@ -11,6 +11,7 @@ import SpeziFoundation
 import SwiftUI
 
 
+@available(iOS 17.0, *)
 extension ManagedNavigationStack {
     /// A collection of navigation steps, as collected by the ``ManagedNavigationStack/StepsBuilder``.
     ///

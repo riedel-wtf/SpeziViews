@@ -16,6 +16,7 @@ import Testing
 @MainActor
 struct PadSnapshotTests {
     @Test
+    @available(iOS 17.0, *)
     func reverseLabelStyle() {
         let label = SwiftUI.Label("100 %", image: "battery.100")
             .labelStyle(.reverse)
@@ -27,6 +28,7 @@ struct PadSnapshotTests {
     }
 
     @Test
+    @available(iOS 17.0, *)
     func listRow() {
         let row = List {
             ListRow("San Francisco") {
@@ -45,6 +47,7 @@ struct PadSnapshotTests {
     }
 
     @Test
+    @available(iOS 17.0, *)
     func markdownView() async {
 #if os(iOS)
         let markdownView = MarkdownView(
@@ -70,6 +73,7 @@ struct PadSnapshotTests {
     }
     
     @Test
+    @available(iOS 17.0, *)
     func markdownView2() async throws {
         #if os(iOS)
         let view = MarkdownView(markdownDocument: try .init(processing: "*Clean* Coding"))

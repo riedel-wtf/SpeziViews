@@ -16,6 +16,7 @@ import Testing
 @Suite("Snapshot Tests")
 struct SnapshotTests {
     @Test("Description Grid Row")
+    @available(iOS 17.0, *)
     func descriptionGridRow() {
         let view = VStack {
             Form {
@@ -45,6 +46,7 @@ struct SnapshotTests {
     }
 
     @Test("Dynamic HStack")
+    @available(iOS 17.0, *)
     func dynamicHStack() {
         let view = List {
             DynamicHStack(verticalAlignment: .center) {
@@ -61,6 +63,7 @@ struct SnapshotTests {
 
 
     @Test("Image Reference")
+    @available(iOS 17.0, *)
     func imageReference() throws {
         let eraser: ImageReference = .system("eraser.fill")
         let nonExistingImage: ImageReference = .asset("does not exist", bundle: .main)
@@ -90,6 +93,7 @@ struct SnapshotTests {
     }
 
     @Test("Skeleton Loading")
+    @available(iOS 17.0, *)
     func skeletonLoading() {
         let view =
         VStack {

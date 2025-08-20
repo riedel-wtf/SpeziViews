@@ -11,8 +11,10 @@ import SnapshotTesting
 import SwiftUI
 import Testing
 
+
 extension SnapshotTests {
     @Test("List Row")
+    @available(iOS 17.0, *)
     func listRow() {
         let row = List {
             ListRow("San Francisco") {
@@ -31,6 +33,7 @@ extension SnapshotTests {
     }
 
     @Test("List Row Inits")
+    @available(iOS 17.0, *)
     func listRowInits() {
         let string = "Hello"
 
@@ -52,6 +55,7 @@ extension SnapshotTests {
     }
 
     @Test("List Header")
+    @available(iOS 17.0, *)
     func listHeader() {
         let listHeader0 = ListHeader(systemImage: "person.fill.badge.plus") {
             Text("Create a new Account", bundle: .module)

@@ -9,6 +9,7 @@
 import SwiftUI
 
 
+@available(iOS 17.0, *)
 extension ValidationEngine {
     /// The configuration of a ``ValidationEngine``.
     public struct Configuration: OptionSet, EnvironmentKey, Equatable {
@@ -39,9 +40,11 @@ extension ValidationEngine {
 }
 
 
+@available(iOS 17.0, *)
 extension ValidationEngine.Configuration: Sendable {}
 
 
+@available(iOS 17.0, *)
 extension EnvironmentValues {
     /// Access the ``ValidationEngine/Configuration-swift.struct`` of a ValidationEngine through the environment.
     ///

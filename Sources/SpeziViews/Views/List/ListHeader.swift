@@ -12,6 +12,7 @@ import SwiftUI
 /// Header view for Lists or Forms.
 ///  
 /// A header view that can be used in List or Form views.
+@available(iOS 16.0, *)
 public struct ListHeader<Image: View, Title: View, Instructions: View>: View {
     private let image: Image
     private let title: Title
@@ -87,18 +88,22 @@ public struct ListHeader<Image: View, Title: View, Instructions: View>: View {
 #if DEBUG
 #Preview {
     List {
-        ListHeader(systemImage: "person.fill.badge.plus") {
-            Text("Create a new Account", bundle: .module)
-        } instructions: {
-            Text("Please fill out the details below to create your new account.", bundle: .module)
+        if #available(iOS 16.0, *) {
+            ListHeader(systemImage: "person.fill.badge.plus") {
+                Text("Create a new Account", bundle: .module)
+            } instructions: {
+                Text("Please fill out the details below to create your new account.", bundle: .module)
+            }
         }
     }
 }
 
 #Preview {
     List {
-        ListHeader(systemImage: "person.fill.badge.plus") {
-            Text("Create a new Account", bundle: .module)
+        if #available(iOS 16.0, *) {
+            ListHeader(systemImage: "person.fill.badge.plus") {
+                Text("Create a new Account", bundle: .module)
+            }
         }
     }
 }

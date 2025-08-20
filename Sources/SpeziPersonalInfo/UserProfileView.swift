@@ -112,7 +112,9 @@ public struct UserProfileView: View {
     UserProfileView(
         name: PersonNameComponents(givenName: "Vishnu", familyName: "Ravi"),
         imageLoader: {
-            try? await Task.sleep(for: .seconds(2))
+            if #available(iOS 16.0, *) {
+                try? await Task.sleep(for: .seconds(2))
+            }
             return Image(systemName: "person.crop.circle")
         }
     )

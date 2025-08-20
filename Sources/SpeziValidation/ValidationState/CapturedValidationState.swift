@@ -17,6 +17,7 @@ import SwiftUI
 /// This particularly allows to run a validation from the outside of a view.
 @dynamicMemberLookup
 @MainActor
+@available(iOS 17.0, *)
 public struct CapturedValidationState {
     private nonisolated let engine: ValidationEngine
     private nonisolated let input: String
@@ -47,6 +48,7 @@ public struct CapturedValidationState {
 }
 
 
+@available(iOS 17.0, *)
 extension CapturedValidationState: Equatable, Sendable {
     public static nonisolated func == (lhs: CapturedValidationState, rhs: CapturedValidationState) -> Bool {
         lhs.engine === rhs.engine && lhs.input == rhs.input

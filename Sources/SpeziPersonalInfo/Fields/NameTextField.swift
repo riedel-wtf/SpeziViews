@@ -29,6 +29,7 @@ import SwiftUI
 /// ```
 ///
 /// - Note: A empty string will be automatically mapped to a `nil` value for the respective property of `PersonNameComponents`.
+@available(iOS 17.0, *)
 public struct NameTextField<Label: View>: View {
     private let prompt: Text?
     private let label: Label
@@ -114,12 +115,12 @@ public struct NameTextField<Label: View>: View {
 
 
 #if DEBUG
-#Preview {
-    @Previewable @State var name = PersonNameComponents()
-    return List {
-        NameTextField(name: $name, for: \.givenName) {
-            Text(verbatim: "enter first name")
-        }
-    }
-}
+//#Preview {
+//    @Previewable @State var name = PersonNameComponents()
+//    return List {
+//        NameTextField(name: $name, for: \.givenName) {
+//            Text(verbatim: "enter first name")
+//        }
+//    }
+//}
 #endif

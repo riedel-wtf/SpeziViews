@@ -9,6 +9,7 @@
 import Foundation
 
 
+@available(iOS 17, *)
 extension StringProtocol {
     /// Creates a localized version of the instance conforming to `StringProtocol`.
     ///

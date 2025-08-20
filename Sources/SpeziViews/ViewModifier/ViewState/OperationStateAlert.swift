@@ -9,6 +9,7 @@
 import SwiftUI
 
 
+@available(iOS 17.0, *)
 private struct OperationStateAlert<T: OperationState>: ViewModifier {
     private let operationState: T
     @State private var viewState: ViewState
@@ -27,6 +28,7 @@ private struct OperationStateAlert<T: OperationState>: ViewModifier {
 }
 
 
+@available(iOS 17.0, *)
 extension View {
     /// Automatically displays an alert using the localized error descriptions based on a ``ViewState``  derived from an ``OperationState``.
     /// - Parameter state: The ``OperationState`` from which the ``ViewState`` is derived.

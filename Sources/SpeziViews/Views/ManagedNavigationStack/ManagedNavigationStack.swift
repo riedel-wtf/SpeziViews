@@ -112,6 +112,7 @@ import SwiftUI
 /// ### SwiftUI Environment Values
 /// - ``SwiftUICore/EnvironmentValues/isInManagedNavigationStack``
 /// - ``SwiftUICore/EnvironmentValues/isFirstInManagedNavigationStack``
+@available(iOS 17.0, *)
 public struct ManagedNavigationStack: View {
     static var logger: Logger { Logger(subsystem: "edu.stanford.spezi.SpeziViews", category: "ManagedNavigationStack") }
     
@@ -195,20 +196,20 @@ extension EnvironmentValues {
 
 
 #if DEBUG
-#Preview {
-    @Previewable @State var path = ManagedNavigationStack.Path()
-    
-    ManagedNavigationStack(path: path, startAtStep: .identifier(1)) {
-        Button("Next") {
-            path.nextStep()
-        }
-        .navigationTitle("First Step")
-        .navigationStepIdentifier(0)
-        Button("Next") {
-            path.nextStep()
-        }
-        .navigationTitle("Second Step")
-        .navigationStepIdentifier(1)
-    }
-}
+//#Preview {
+//    @Previewable @State var path = ManagedNavigationStack.Path()
+//    
+//    ManagedNavigationStack(path: path, startAtStep: .identifier(1)) {
+//        Button("Next") {
+//            path.nextStep()
+//        }
+//        .navigationTitle("First Step")
+//        .navigationStepIdentifier(0)
+//        Button("Next") {
+//            path.nextStep()
+//        }
+//        .navigationTitle("Second Step")
+//        .navigationStepIdentifier(1)
+//    }
+//}
 #endif

@@ -45,6 +45,7 @@ import SwiftUI
 /// - ``ValidationContext``
 /// - ``CapturedValidationState``
 /// - ``ValidationEngine``
+@available(iOS 17.0, *)
 @propertyWrapper
 public struct ValidationState: DynamicProperty {
     @State private var state = ValidationContext()
@@ -64,6 +65,7 @@ public struct ValidationState: DynamicProperty {
 }
 
 
+@available(iOS 17.0, *)
 extension ValidationState {
     /// A binding to a ``ValidationState``.
     @propertyWrapper

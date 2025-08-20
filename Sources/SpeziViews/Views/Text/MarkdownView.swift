@@ -30,6 +30,7 @@ import SwiftUI
 /// ### Legacy Initializers
 /// - ``init(markdown:state:)``
 /// - ``init(asyncMarkdown:state:)``
+@available(iOS 17.0, *)
 public struct MarkdownView<CustomElementView: View>: View {
     /// Allows injecting views representing custom elements into the ``MarkdownView``
     public typealias CustomElementViewProvider = @MainActor (
@@ -190,6 +191,7 @@ public struct MarkdownView<CustomElementView: View>: View {
 
 // MARK: Backwards Compatibility
 
+@available(iOS 17.0, *)
 extension MarkdownView where CustomElementView == EmptyView {
     /// Creates a ``MarkdownView`` that displays the content of a markdown file as an UTF-8 representation that is loaded asynchronously.
     /// - Parameters:

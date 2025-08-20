@@ -13,6 +13,7 @@ import Testing
 
 extension SnapshotTests {
     @Test("Lazy Text")
+    @available(iOS 17.0, *)
     func lazyText() {
         let longString = String(repeating: "Clean Code\nA Handbook of Agile Software Craftsmanship\nby Robert C. Martin\n", count: 100)
         let lazyText = LazyText(verbatim: longString)
@@ -23,6 +24,7 @@ extension SnapshotTests {
     }
 
     @Test("Labeled Content")
+    @available(iOS 17.0, *)
     func labeledContent() {
         let labeledContent = LabeledContent("Clean") {
             Text(verbatim: "Code")

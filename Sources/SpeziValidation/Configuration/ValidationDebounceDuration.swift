@@ -10,11 +10,13 @@ import SwiftUI
 
 
 /// The debounce duration for Validation Engine
+@available(iOS 17.0, *)
 struct ValidationDebounceDurationKey: EnvironmentKey {
     static let defaultValue: Duration = .seconds(0.5)
 }
 
 
+@available(iOS 17.0, *)
 extension EnvironmentValues {
     /// The configurable debounce duration for input submission.
     ///

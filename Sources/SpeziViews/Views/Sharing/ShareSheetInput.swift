@@ -69,6 +69,7 @@ public struct ShareSheetInput {
 }
 
 
+@available(iOS 17.0, *)
 extension ShareSheetInput {
     /// Creates a new `ShareSheetInput`.
     public init(_ input: some HasDirectUIActivityViewControllerSupport & Hashable) {

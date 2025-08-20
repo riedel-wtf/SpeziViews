@@ -10,6 +10,7 @@ import SpeziValidation
 import XCTest
 
 
+@available(iOS 17.0, *)
 final class SpeziValidationTests: XCTestCase {
     @MainActor
     func testValidationDebounce() async throws {

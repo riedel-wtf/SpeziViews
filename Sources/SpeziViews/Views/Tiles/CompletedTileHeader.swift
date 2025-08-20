@@ -18,6 +18,7 @@ import SwiftUI
 ///     }
 /// }
 /// ```
+@available(iOS 17.0, *)
 public struct CompletedTileHeader<Title: View>: View {
     private let alignment: HorizontalAlignment
     private let title: Title
@@ -49,8 +50,10 @@ public struct CompletedTileHeader<Title: View>: View {
 #if DEBUG
 #Preview {
     List {
-        CompletedTileHeader {
-            Text(verbatim: "Test Task")
+        if #available(iOS 17.0, *) {
+            CompletedTileHeader {
+                Text(verbatim: "Test Task")
+            }
         }
     }
 }

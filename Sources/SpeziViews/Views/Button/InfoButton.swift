@@ -12,6 +12,7 @@ import SwiftUI
 /// Icon-only info button.
 ///
 /// You can use this button, e.g., on the trailing side of a list row to provide additional information about an entity.
+@available(iOS 16.0, *)
 public struct InfoButton: View {
     private let label: Text
     private let action: () -> Void
@@ -58,9 +59,11 @@ public struct InfoButton: View {
         Button {
             print("Primary")
         } label: {
-            ListRow("Entry") {
-                InfoButton("Entry Info") {
-                    print("Info")
+            if #available(iOS 17, *) {
+                ListRow("Entry") {
+                    InfoButton("Entry Info") {
+                        print("Info")
+                    }
                 }
             }
         }

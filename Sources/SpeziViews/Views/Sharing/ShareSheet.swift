@@ -51,6 +51,7 @@ private struct AppKitShareSheet {
 #endif
 
 
+@available(iOS 17.0, *)
 extension View {
     /// Share an item using the system share sheet.
     ///

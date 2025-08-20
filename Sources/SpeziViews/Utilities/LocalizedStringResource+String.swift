@@ -8,6 +8,7 @@
 
 import Foundation
 
+@available(iOS 16, *)
 extension LocalizedStringResource {
     /// Creates a localized `String` from the given `LocalizedStringResource`.
     /// - Parameter locale: Specifies an override locale.

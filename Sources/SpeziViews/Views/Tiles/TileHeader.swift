@@ -45,6 +45,7 @@ import SwiftUI
 ///         }
 ///     }
 /// }
+@available(iOS 17.0, *)
 public struct TileHeader<Icon: View, Title: View, Subheadline: View>: View {
     private let alignment: HorizontalAlignment
     private let icon: Icon
@@ -139,45 +140,51 @@ public struct TileHeader<Icon: View, Title: View, Subheadline: View>: View {
 #if DEBUG
 #Preview {
     List {
-        TileHeader {
-            Image(systemName: "book.pages.fill")
-                .foregroundStyle(.teal)
-                .font(.custom("Task Icon", size: 30, relativeTo: .headline))
-                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-        } title: {
-            Text("Awesome Book")
-        } subheadline: {
-            Text("This a nice book recommendation")
+        if #available(iOS 17.0, *) {
+            TileHeader {
+                Image(systemName: "book.pages.fill")
+                    .foregroundStyle(.teal)
+                    .font(.custom("Task Icon", size: 30, relativeTo: .headline))
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+            } title: {
+                Text("Awesome Book")
+            } subheadline: {
+                Text("This a nice book recommendation")
+            }
         }
     }
 }
 
 #Preview {
     List {
-        TileHeader(alignment: .center) {
-            Image(systemName: "book.pages.fill")
-                .foregroundStyle(.teal)
-                .font(.custom("Task Icon", size: 30, relativeTo: .headline))
-                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-        } title: {
-            Text("Awesome Book")
-        } subheadline: {
-            Text("This a nice book recommendation")
+        if #available(iOS 17.0, *) {
+            TileHeader(alignment: .center) {
+                Image(systemName: "book.pages.fill")
+                    .foregroundStyle(.teal)
+                    .font(.custom("Task Icon", size: 30, relativeTo: .headline))
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+            } title: {
+                Text("Awesome Book")
+            } subheadline: {
+                Text("This a nice book recommendation")
+            }
         }
     }
 }
 
 #Preview {
     List {
-        TileHeader(alignment: .trailing) {
-            Image(systemName: "book.pages.fill")
-                .foregroundStyle(.teal)
-                .font(.custom("Task Icon", size: 30, relativeTo: .headline))
-                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-        } title: {
-            Text("Awesome Book")
-        } subheadline: {
-            Text("This a nice book recommendation")
+        if #available(iOS 17.0, *) {
+            TileHeader(alignment: .trailing) {
+                Image(systemName: "book.pages.fill")
+                    .foregroundStyle(.teal)
+                    .font(.custom("Task Icon", size: 30, relativeTo: .headline))
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+            } title: {
+                Text("Awesome Book")
+            } subheadline: {
+                Text("This a nice book recommendation")
+            }
         }
     }
 }

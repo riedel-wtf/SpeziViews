@@ -67,6 +67,7 @@ enum AsyncButtonState {
 ///     }
 /// }
 /// ```
+@available(iOS 17.0, *)
 @MainActor
 public struct AsyncButton<Label: View>: View {
     private enum GroupResult {
@@ -332,7 +333,9 @@ public struct AsyncButton<Label: View>: View {
 
 
 #if DEBUG
+@available(iOS 16.0, *)
 struct AsyncThrowingButton_Previews: PreviewProvider {
+    
     struct PreviewButton: View {
         var title: String = "Test Button"
         var role: ButtonRole?
@@ -342,11 +345,13 @@ struct AsyncThrowingButton_Previews: PreviewProvider {
         @State var state: ViewState = .idle
 
         var body: some View {
-            AsyncButton(title, role: role, state: $state) {
-                try await Task.sleep(for: duration)
-                try await action()
-            }
+            if #available(iOS 17.0, *) {
+                AsyncButton(title, role: role, state: $state) {
+                    try await Task.sleep(for: duration)
+                    try await action()
+                }
                 .viewStateAlert(state: $state)
+            }
         }
     }
 

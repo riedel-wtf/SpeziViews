@@ -14,6 +14,7 @@ import PDFKit
 import UniformTypeIdentifiers
 
 
+@available(iOS 17.0, *)
 final class ShareableRepresentation: NSObject {
     private static let logger = Logger(subsystem: "edu.stanford.Spezi.SpeziViews.ShareableRepresentation", category: "UI")
     
@@ -51,6 +52,7 @@ final class ShareableRepresentation: NSObject {
 }
 
 
+@available(iOS 17.0, *)
 extension ShareableRepresentation {
     private static func tmpUrl(for filename: String, conformingTo type: UTType) -> URL {
         let fileManager = FileManager.default
@@ -61,7 +63,7 @@ extension ShareableRepresentation {
     }
 }
 
-
+@available(iOS 17.0, *)
 extension ShareableRepresentation: NSItemProviderWriting {
     static var writableTypeIdentifiersForItemProvider: [String] {
         []

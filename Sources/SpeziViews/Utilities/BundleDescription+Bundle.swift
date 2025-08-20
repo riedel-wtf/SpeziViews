@@ -8,6 +8,7 @@
 
 import Foundation
 
+@available(iOS 17.0, *)
 extension LocalizedStringResource.BundleDescription {
     /// Convenience method to create a `BundleDescription.atURL()` from a given Bundle instance.
     /// - Parameter bundle: The Bundle instance to retrieve the Bundle URL from.
